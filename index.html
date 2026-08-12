@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Misi Terakhir 🎮</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #18243a 0%, #080b12 45%, #030407 100%);
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(#fff 1px, transparent 1px),
+        linear-gradient(90deg, #fff 1px, transparent 1px);
+      background-size: 45px 45px;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 35px 22px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: masuk 0.7s ease;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes masuk {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid #ffffff30;
+      border-radius: 30px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #9da9bb;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(42px, 11vw, 75px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin: 10px 0 20px;
+    }
+
+    p {
+      max-width: 560px;
+      margin: 12px auto;
+      color: #b8c0cd;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .highlight {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .gold {
+      color: #ffd166;
+    }
+
+    .red {
+      color: #ff5c6c;
+    }
+
+    .green {
+      color: #69e6a1;
+    }
+
+    .big-icon {
+      font-size: 75px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px #ffffff25);
+    }
+
+    .button {
+      border: none;
+      padding: 15px 27px;
+      margin-top: 25px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      background: #ffd166;
+      color: #11151c;
+      box-shadow: 0 10px 30px #ffd16625;
+    }
+
+    .danger {
+      background: #ff5364;
+      color: white;
+    }
+
+    .success {
+      background: #62dfa0;
+      color: #08120d;
+    }
+
+    .cards {
+      width: 100%;
+      display: grid;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .card {
+      padding: 22px;
+      text-align: left;
+      border-radius: 15px;
+      background: #ffffff08;
+      border: 1px solid #ffffff12;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-number {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #6f7b8d;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .money-box {
+      margin: 25px auto;
+      width: 100%;
+      max-width: 520px;
+      padding: 25px;
+      border: 1px solid #ffffff15;
+      border-radius: 18px;
+      background: #ffffff08;
+    }
+
+    .money-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #ffffff0d;
+    }
+
+    .money-row:last-child {
+      border-bottom: none;
+    }
+
+    .money {
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .lost {
+      color: #ff6573;
+    }
+
+    .safe {
+      color: #69e6a1;
+    }
+
+    .quote {
+      margin: 30px auto;
+      padding: 25px;
+      max-width: 560px;
+      border-left: 3px solid #ffd166;
+      background: #ffffff06;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #e5e9ef;
+    }
+
+    .battle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      width: 100%;
+      max-width: 550px;
+      margin: 30px auto;
+    }
+
+    .player {
+      flex: 1;
+      padding: 22px 10px;
+      border: 1px solid #ffffff15;
+      border-radius: 16px;
+      background: #ffffff08;
+    }
+
+    .player-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .vs {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ff5c6c;
+    }
+
+    .question {
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+
+    .choice-area {
+      position: relative;
+      width: 100%;
+      max-width: 550px;
+      height: 160px;
+      margin: 10px auto;
+    }
+
+    .choice {
+      position: absolute;
+      min-width: 130px;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #yesButton {
+      left: 18%;
+      top: 55px;
+      background: #62dfa0;
+      color: #08120d;
+    }
+
+    #noButton {
+      left: 57%;
+      top: 55px;
+      background: #ff5364;
+      color: white;
+    }
+
+    #noButton:hover {
+      transform: scale(1.05);
+    }
+
+    .warning {
+      min-height: 25px;
+      margin-top: 15px;
+      color: #ff7b88;
+      font-size: 13px;
+    }
+
+    .final-icon {
+      font-size: 90px;
+      animation: bounce 1.3s infinite;
+    }
+
+    @keyframes bounce {
+      50% {
+        transform: translateY(-10px) rotate(-3deg);
+      }
+    }
+
+    .final-title {
+      color: #69e6a1;
+    }
+
+    .small {
+      font-size: 11px;
+      color: #687384;
+    }
+
+    @media (max-width: 500px) {
+      .battle {
+        gap: 8px;
+      }
+
+      .player {
+        padding: 18px 6px;
+      }
+
+      .choice-area {
+        height: 190px;
+      }
+
+      #yesButton {
+        left: 5%;
+      }
+
+      #noButton {
+        left: 55%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PEMBUKA -->
+
+  <section class="page active" id="page1">
+
+    <div class="container">
+
+      <div class="big-icon">🎮</div>
+
+      <div class="tag">
+        MISI TERAKHIR
+      </div>
+
+      <h1>
+        BRO,<br>
+        BENTAR.
+      </h1>
+
+      <p>
+        Sebelum lu nge-pick lagi,
+        gue cuma mau ngomong sesuatu.
+      </p>
+
+      <button class="button primary" onclick="nextPage(2)">
+        LIHAT DULU →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- BAGIAN 2 -->
+
+  <section class="page" id="page2">
+
+    <div class="container">
+
+      <div class="tag">
+        01 / REALITA
+      </div>
+
+      <h2>
+        Gue tahu rasanya.
+      </h2>
+
+      <p>
+        Lihat orang <span class="highlight">1v1</span>.
+        Pilih salah satu.
+        Pasang duit.
+        Terus berharap pilihan kita menang.
+      </p>
+
+      <div class="battle">
+
+        <div class="player">
+          <div class="player-icon">🔥</div>
+          PLAYER A
+        </div>
+
+        <div class="vs">
+          VS
+        </div>
+
+        <div class="player">
+          <div class="player-icon">⚡</div>
+          PLAYER B
+        </div>
+
+      </div>
+
+      <p>
+        Kalau menang, enak.
+        Duit jadi <span class="green">2×</span>.
+      </p>
+
+      <p>
+        Tapi kalau kalah...
+      </p>
+
+      <p class="red highlight">
+        duit yang lu masukin hilang.
+      </p>
+
+      <button class="button primary" onclick="nextPage(3)">
+        LANJUT →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- UANG -->
+
+  <section class="page" id="page3">
+
+    <div class="container">
+
+      <div class="tag">
+        02 / HITUNG-HITUNGAN
+      </div>
+
+      <h2>
+        Awalnya kelihatan kecil.
+      </h2>
+
+      <p>
+        “Cuma 20 ribu.”
+      </p>
+
+      <p>
+        Tapi kalau berkali-kali,
+        coba lihat sendiri.
+      </p>
+
+      <div class="money-box">
+
+        <div class="money-row">
+          <span>1 kali kalah</span>
+          <span class="money lost">- Rp20.000</span>
+        </div>
+
+        <div class="money-row">
+          <span>5 kali kalah</span>
+          <span class="money lost">- Rp100.000</span>
+        </div>
+
+        <div class="money-row">
+          <span>10 kali kalah</span>
+          <span class="money lost">- Rp200.000</span>
+        </div>
+
+        <div class="money-row">
+          <span>25 kali kalah</span>
+          <span class="money lost">- Rp500.000</span>
+        </div>
+
+        <div class="money-row">
+          <span>50 kali kalah</span>
+          <span class="money lost">- Rp1.000.000</span>
+        </div>
+
+      </div>
+
+      <p class="small">
+        Contoh ilustrasi saja. Bukan berarti setiap laga
+        pasti menghasilkan kerugian sebesar itu.
+      </p>
+
+      <button class="button primary" onclick="nextPage(4)">
+        GUE PAHAM →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- LOOP -->
+
+  <section class="page" id="page4">
+
+    <div class="container">
+
+      <div class="tag">
+        03 / YANG PALING BAHAYA
+      </div>
+
+      <h2>
+        Bukan cuma soal kalah.
+      </h2>
+
+      <p>
+        Yang bahaya itu ketika kalah,
+        terus kepikiran:
+      </p>
+
+      <div class="quote">
+        “Gue balikin di match berikutnya.”
+
+        <br><br>
+
+        “Sekali lagi.”
+
+        <br><br>
+
+        “Harus balik modal.”
+
+        <br><br>
+
+        “Habis ini gue berhenti.”
+      </div>
+
+      <p>
+        Terus main lagi.
+      </p>
+
+      <p class="red highlight">
+        Dan muter lagi dari awal.
+      </p>
+
+      <button class="button primary" onclick="nextPage(5)">
+        LANJUT →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- NASEHAT -->
+
+  <section class="page" id="page5">
+
+    <div class="container">
+
+      <div class="tag">
+        04 / SERIUS SEBENTAR
+      </div>
+
+      <h2>
+        Bro, berhenti itu bukan berarti kalah.
+      </h2>
+
+      <p>
+        Menurut gue justru orang yang bisa
+        bilang <span class="highlight">“udah cukup”</span>
+        itu lebih keren.
+      </p>
+
+      <p>
+        Duit yang lu simpan bisa dipakai
+        buat sesuatu yang benar-benar lu mau.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <div class="card-number">
+            01
+          </div>
+
+          <div class="card-title">
+            💰 Duit
+          </div>
+
+          <p>
+            Daripada hilang karena ngejar
+            kemenangan berikutnya,
+            mending disimpan.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-number">
+            02
+          </div>
+
+          <div class="card-title">
+            🧠 Pikiran
+          </div>
+
+          <p>
+            Nggak perlu kepikiran
+            “balik modal” terus.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-number">
+            03
+          </div>
+
+          <div class="card-title">
+            🕊️ Tenang
+          </div>
+
+          <p>
+            Menang memang senang,
+            tapi nggak ikut-ikutan
+            juga bisa bikin hidup lebih tenang.
+          </p>
+
+        </div>
+
+      </div>
+
+      <button class="button primary" onclick="nextPage(6)">
+        TERAKHIR →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- PERTANYAAN -->
+
+  <section class="page" id="page6">
+
+    <div class="container">
+
+      <div class="big-icon">
+        🫵
+      </div>
+
+      <div class="tag">
+        FINAL QUESTION
+      </div>
+
+      <h2>
+        Jadi, mulai sekarang...
+      </h2>
+
+      <p>
+        Kalau ada yang bilang:
+      </p>
+
+      <p class="highlight">
+        “Bro, pick nggak?”
+      </p>
+
+      <p>
+        Lu mau jawab apa?
+      </p>
+
+      <div class="choice-area">
+
+        <button
+          id="yesButton"
+          class="choice"
+          onclick="yesAnswer()"
+        >
+          IYA 🤝
+        </button>
+
+        <button
+          id="noButton"
+          class="choice"
+          onclick="noAnswer()"
+        >
+          TIDAK 😭
+        </button>
+
+      </div>
+
+      <div class="warning" id="warning">
+      </div>
+
+      <p class="small">
+        pilih yang bener bro 😂
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ENDING -->
+
+  <section class="page" id="page7">
+
+    <div class="container">
+
+      <div class="final-icon">
+        🫡
+      </div>
+
+      <div class="tag">
+        MISSION COMPLETE
+      </div>
+
+      <h1 class="final-title">
+        NAHHH,<br>
+        GITU DONG BRO.
+      </h1>
+
+      <p>
+        Gue nggak bilang lu harus takut
+        sama game atau pertandingan.
+      </p>
+
+      <p>
+        Cuma jangan sampai uang lu
+        habis gara-gara terus ngejar
+        hasil yang belum tentu.
+      </p>
+
+      <p>
+        Kalau mau nonton,
+        <span class="highlight">nonton aja.</span>
+      </p>
+
+      <p>
+        Kalau mau main,
+        <span class="highlight">main aja.</span>
+      </p>
+
+      <p>
+        Tapi urusan duit...
+        <span class="gold">
+          jaga baik-baik.
+        </span>
+      </p>
+
+      <div class="quote">
+        “Nggak semua kesempatan harus
+        diambil.”
+
+        <br><br>
+
+        “Kadang keputusan terbaik
+        adalah bilang cukup.”
+      </div>
+
+      <p class="green highlight">
+        🤝 Resmi: pensiun dari pick.
+      </p>
+
+      <button
+        class="button success"
+        onclick="finish()"
+      >
+        GUE NGERTI 🤝
+      </button>
+
+      <p id="finalMessage"></p>
+
+    </div>
+
+  </section>
+
+
+  <script>
+
+    function nextPage(number) {
+
+      document
+        .querySelectorAll(".page")
+        .forEach(function(page) {
+
+          page.classList.remove("active");
+
+        });
+
+      document
+        .getElementById("page" + number)
+        .classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    const noButton =
+      document.getElementById("noButton");
+
+    const warning =
+      document.getElementById("warning");
+
+
+    function noAnswer() {
+
+      warning.innerText =
+        "Yakin mau pilih itu? 😭";
+
+      const area =
+        document.querySelector(".choice-area");
+
+      const maxX =
+        area.clientWidth - noButton.offsetWidth;
+
+      const maxY =
+        area.clientHeight - noButton.offsetHeight;
+
+      const randomX =
+        Math.floor(Math.random() * Math.max(maxX, 1));
+
+      const randomY =
+        Math.floor(Math.random() * Math.max(maxY, 1));
+
+      noButton.style.left =
+        randomX + "px";
+
+      noButton.style.top =
+        randomY + "px";
+
+      const messages = [
+        "WOI 😭",
+        "Jangan pilih itu bro 😂",
+        "Tombolnya malu dikejar 😭",
+        "Masih mau nge-pick?",
+        "Coba lagi 😂",
+        "BROOOO 😭",
+        "Jawaban lu salah wkwk"
+      ];
+
+      warning.innerText =
+        messages[
+          Math.floor(
+            Math.random() * messages.length
+          )
+        ];
+
+    }
+
+
+    function yesAnswer() {
+
+      nextPage(7);
+
+    }
+
+
+    function finish() {
+
+      document.getElementById(
+        "finalMessage"
+      ).innerText =
+        "Mulai hari ini: duit aman, bro aman. 😭🤝";
+
+    }
+
+
+  </script>
+
+</body>
+</html>
